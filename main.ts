@@ -11,6 +11,9 @@ if (ENTRY.length < 1 || ENTRY.length > 200) {
 if (ENTRY.trim().length === 0) {
   throw new Error("entry must not be blank");
 }
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry must not have leading or trailing whitespace");
+}
 if (/\r|\n/.test(ENTRY)) {
   throw new Error("entry must be a single line");
 }
